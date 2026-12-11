@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 
 	"github.com/richardwilkes/md/md"
-	"github.com/richardwilkes/toolbox/v2/xfilepath"
-	"github.com/richardwilkes/toolbox/v2/xflag"
-	"github.com/richardwilkes/toolbox/v2/xos"
+	"github.com/richardwilkes/toolbox/v3/xfilepath"
+	"github.com/richardwilkes/toolbox/v3/xflag"
+	"github.com/richardwilkes/toolbox/v3/xos"
 )
 
 func main() {
@@ -21,7 +21,7 @@ func main() {
 	xos.AppVersion = "1.0"
 	xflag.AddVersionFlags()
 	xflag.SetUsage(nil, "", "<file>...")
-	xflag.Parse()
+	xos.ExitIfErr(xflag.Parse())
 	for _, p := range flag.Args() {
 		if filepath.Ext(p) != ".md" {
 			slog.Warn("skipping non-markdown file: " + p)
